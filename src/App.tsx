@@ -8,6 +8,7 @@ import Merch from "./pages/Merch.tsx";
 import Tickets from "./pages/Tickets.tsx";
 import Admin from "./pages/Admin.tsx";
 import AdminLogin from "./pages/AdminLogin.tsx";
+import ResetPassword from "./pages/ResetPassword.tsx";
 import Bedankt from "./pages/Bedankt.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/merch" element={<Merch />} />
           <Route path="/tickets" element={<Tickets />} />
           <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/bedankt" element={<Bedankt />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />

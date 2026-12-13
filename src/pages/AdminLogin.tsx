@@ -12,6 +12,7 @@ const AdminLogin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resetting, setResetting] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -30,6 +31,32 @@ const AdminLogin = () => {
       return;
     }
     navigate("/admin", { replace: true });
+  };
+
+  const handleReset = async () => {
+    if (!email) {
+      toast({
+        title: "Vul eerst je e-mailadres in",
+        description: "Dan sturen we je een link om je wachtwoord te resetten.",
+      });
+      return;
+    }
+
+    setResetting(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    setResetting(false);
+
+    if (error) {
+      toast({ title: "Resetten mislukt", description: error.message, variant: "destructive" });
+      return;
+    }
+
+    toast({
+      title: "Check je e-mail",
+      description: "We hebben een link gestuurd waarmee je een nieuw wachtwoord kiest.",
+    });
   };
 
   return (
@@ -74,6 +101,16 @@ const AdminLogin = () => {
             {loading ? "Bezig..." : "Inloggen"}
           </Button>
         </form>
+
+        <Button
+          type="button"
+          variant="link"
+          disabled={resetting}
+          onClick={handleReset}
+          className="mt-6 w-full text-sm uppercase tracking-wide text-foreground/70 hover:text-foreground"
+        >
+          {resetting ? "Bezig met sturen..." : "Wachtwoord vergeten?"}
+        </Button>
       </div>
     </main>
   );
